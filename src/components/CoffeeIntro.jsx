@@ -58,6 +58,34 @@ function buildWavePath(phase, amp) {
   return `M116 99 C140 ${(99 + w1).toFixed(2)}, 168 ${(99 - w2).toFixed(2)}, 200 ${(99 + w3 * 0.55).toFixed(2)} C232 ${(99 + w2).toFixed(2)}, 260 ${(99 - w1).toFixed(2)}, 284 99 C284 109, 250 116, 200 116 C150 116, 116 109, 116 99 Z`;
 }
 
+/**
+ * Generates the parametric 3D Y-axis turntable path for the porcelain handle
+ * as `angle` orbits smoothly around the cup center (x = 200).
+ */
+function buildOrbitHandlePath(angle) {
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const frontDepth = s < 0 ? -s : 0;
+
+  const topX = 200 + 86 * c;
+  const midTopX = 200 + 132 * c;
+  const midBotX = 200 + 122 * c;
+  const botX = 200 + 66 * c;
+
+  const topY = 118 + frontDepth * 2.5;
+  const ctrlTopY = 109 + frontDepth * 3.0;
+  const ctrlBotY = 152 + frontDepth * 4.0;
+  const botY = 169 + frontDepth * 3.5;
+
+  return {
+    c,
+    s,
+    frontDepth,
+    d: `M${topX.toFixed(2)} ${topY.toFixed(2)} C${midTopX.toFixed(2)} ${ctrlTopY.toFixed(2)}, ${midBotX.toFixed(2)} ${ctrlBotY.toFixed(2)}, ${botX.toFixed(2)} ${botY.toFixed(2)}`,
+    shadowD: `M${(topX + 4.5).toFixed(2)} ${(topY + 3).toFixed(2)} C${(midTopX + 5).toFixed(2)} ${(ctrlTopY + 3).toFixed(2)}, ${(midBotX + 5).toFixed(2)} ${(ctrlBotY + 3).toFixed(2)}, ${(botX + 4.5).toFixed(2)} ${(botY + 3).toFixed(2)}`,
+  };
+}
+
 const WAVE_SEGMENTS = 40;
 
 function sampleExitWaveY(t, baseY, phase, amp) {
@@ -100,6 +128,7 @@ export default function CoffeeIntro({ onComplete }) {
   const exitTlRef = useRef(null);
   const steamLoopRef = useRef([]);
   const surfaceLoopRef = useRef([]);
+  const rotateLoopRef = useRef(null);
   const isExitingRef = useRef(false);
   const [isExiting, setIsExiting] = useState(false);
   const [isCompact, setIsCompact] = useState(() =>
@@ -130,6 +159,10 @@ export default function CoffeeIntro({ onComplete }) {
     steamLoopRef.current = [];
     surfaceLoopRef.current.forEach((tween) => tween.kill());
     surfaceLoopRef.current = [];
+    if (rotateLoopRef.current) {
+      rotateLoopRef.current.kill();
+      rotateLoopRef.current = null;
+    }
 
     const container = containerRef.current;
     const exitSvg = exitSvgRef.current;
@@ -219,6 +252,13 @@ export default function CoffeeIntro({ onComplete }) {
       const streamHighlight = svg.querySelector('[data-intro="stream-highlight"]');
       const wavePath = svg.querySelector('[data-intro="coffee-wave"]');
       const cupAssembly = svg.querySelector('[data-intro="cup-assembly"]');
+      const handleBack = svg.querySelector('[data-intro="handle-back"]');
+      const handleBackPaths = svg.querySelectorAll('[data-handle^="back-"]');
+      const handleFront = svg.querySelector('[data-intro="handle-front"]');
+      const handleFrontShadow = svg.querySelector('[data-handle="front-shadow"]');
+      const handleFrontPaths = svg.querySelectorAll(
+        '[data-handle="front-edge"], [data-handle="front-fill"], [data-handle="front-bevel"]'
+      );
       const coffeeLevel = svg.querySelector('[data-intro="coffee-level"]');
       const cremaGroup = svg.querySelector('[data-intro="crema-group"]');
       const cremaCloud1 = svg.querySelector('[data-intro="crema-cloud-1"]');
@@ -242,6 +282,39 @@ export default function CoffeeIntro({ onComplete }) {
         wavePhase: 0,
         waveAmp: 2.2,
       };
+
+      const rotateState = {
+        angle: 0,
+      };
+
+      const renderCupRotation = () => {
+        const { s, frontDepth, d, shadowD } = buildOrbitHandlePath(rotateState.angle);
+        const isFront = s < 0;
+
+        if (handleBack) handleBack.setAttribute('opacity', isFront ? '0' : '1');
+        if (handleFront) handleFront.setAttribute('opacity', isFront ? '1' : '0');
+
+        if (isFront) {
+          handleFrontPaths.forEach((node) => node.setAttribute('d', d));
+          if (handleFrontShadow) {
+            handleFrontShadow.setAttribute('d', shadowD);
+            handleFrontShadow.setAttribute('stroke-opacity', (0.08 + frontDepth * 0.2).toFixed(3));
+          }
+        } else {
+          handleBackPaths.forEach((node) => node.setAttribute('d', d));
+        }
+      };
+
+      renderCupRotation();
+
+      // Continuous smooth 3D turntable rotation of the cup handle right from the start
+      rotateLoopRef.current = gsap.to(rotateState, {
+        angle: Math.PI * 2,
+        duration: 7.2,
+        ease: 'none',
+        repeat: -1,
+        onUpdate: renderCupRotation,
+      });
 
       const renderStreamAndWave = () => {
         if (streamPath) {
@@ -588,6 +661,10 @@ export default function CoffeeIntro({ onComplete }) {
       steamLoopRef.current = [];
       surfaceLoopRef.current.forEach((tween) => tween.kill());
       surfaceLoopRef.current = [];
+      if (rotateLoopRef.current) {
+        rotateLoopRef.current.kill();
+        rotateLoopRef.current = null;
+      }
       ctx.revert();
     };
   }, []);

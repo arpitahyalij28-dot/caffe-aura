@@ -189,24 +189,23 @@ const CeramicCupSvg = forwardRef(function CeramicCupSvg({ isCompact = false }, r
           <stop offset="100%" stopColor="#B59B82" />
         </linearGradient>
 
-        {/* Sculpted handle gradients */}
-        <linearGradient id="handleOuterGrad" x1="274" y1="108" x2="330" y2="178" gradientUnits="userSpaceOnUse">
+        {/* Sculpted handle gradients (vertical userSpaceOnUse so stroke stays visible at every 360° angle) */}
+        <linearGradient id="handleOuterGrad" x1="200" y1="110" x2="200" y2="176" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFFDF9" />
-          <stop offset="24%" stopColor="#EFE5D8" />
-          <stop offset="58%" stopColor="#CBB398" />
-          <stop offset="86%" stopColor="#9A7E64" />
-          <stop offset="100%" stopColor="#B49A7F" />
+          <stop offset="28%" stopColor="#F2E9DD" />
+          <stop offset="68%" stopColor="#CEB79D" />
+          <stop offset="100%" stopColor="#9C8066" />
         </linearGradient>
 
-        <linearGradient id="handleInnerRimGrad" x1="274" y1="124" x2="316" y2="168" gradientUnits="userSpaceOnUse">
+        <linearGradient id="handleInnerRimGrad" x1="200" y1="114" x2="200" y2="172" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#8C7158" stopOpacity="0.45" />
           <stop offset="50%" stopColor="#6D533E" stopOpacity="0.55" />
           <stop offset="100%" stopColor="#8C7158" stopOpacity="0.28" />
         </linearGradient>
 
-        <linearGradient id="handleHighlight" x1="286" y1="112" x2="322" y2="146" gradientUnits="userSpaceOnUse">
+        <linearGradient id="handleHighlight" x1="200" y1="110" x2="200" y2="156" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFFDF9" stopOpacity="0.92" />
-          <stop offset="48%" stopColor="#FFFDF9" stopOpacity="0.38" />
+          <stop offset="52%" stopColor="#FFFDF9" stopOpacity="0.42" />
           <stop offset="100%" stopColor="#FFFDF9" stopOpacity="0" />
         </linearGradient>
 
@@ -384,7 +383,7 @@ const CeramicCupSvg = forwardRef(function CeramicCupSvg({ isCompact = false }, r
         />
       </g>
 
-      {/* Cup + Saucer assembly (rises into center in Phase 1) */}
+        {/* Cup + Saucer assembly (rises into center in Phase 1) */}
       <g data-intro="cup-assembly">
         {/* Faint warm studio glow behind the cup so it feels genuinely lit */}
         <ellipse cx="200" cy="148" rx="166" ry="104" fill="url(#cupBackGlow)" />
@@ -517,44 +516,29 @@ const CeramicCupSvg = forwardRef(function CeramicCupSvg({ isCompact = false }, r
           <ellipse cx="200" cy="199" rx="49" ry="8" fill="url(#cupFootShadow)" />
         </g>
 
-        {/* Refined curved porcelain handle (flared root, thumb crest, flat-strap inner bevel) */}
-        <g data-intro="cup-handle">
-          {/* Outer sculpted handle body (tucked cleanly into cup wall to avoid hairline gaps) */}
+        {/* Refined curved porcelain handle — BACK half (behind cup body when sin(θ) >= 0) */}
+        <g data-intro="handle-back" opacity="1">
           <path
-            d="M270 112 C289 109, 309 105, 323 114 C337 123, 336 144, 324 158 C312 172, 288 180, 254 176 L258 163 C283 166, 301 160, 310 149 C318 139, 317 127, 308 123 C298 119, 286 123, 270 127 Z"
-            fill="url(#handleOuterGrad)"
-          />
-          {/* Recessed inner ribbon bevel for genuine 3D ceramic handle thickness */}
-          <path
-            d="M275 123 C290 119, 302 117, 310 121 C319 126, 320 139, 312 150 C303 162, 285 167, 263 166"
-            stroke="url(#handleInnerRimGrad)"
-            strokeWidth="2.1"
+            data-handle="back-edge"
+            d="M286 118 C328 109, 326 154, 266 169"
+            stroke="#A58A6F"
+            strokeWidth="15.5"
             strokeLinecap="round"
             fill="none"
           />
-          {/* Delicate caramel-gold spine accent kissing upper crest */}
           <path
-            d="M294 109 C308 107, 321 111, 328 121"
-            stroke="url(#caramelTrimGrad)"
-            strokeWidth="0.75"
-            strokeOpacity="0.65"
+            data-handle="back-fill"
+            d="M286 118 C328 109, 326 154, 266 169"
+            stroke="url(#handleOuterGrad)"
+            strokeWidth="11.5"
             strokeLinecap="round"
             fill="none"
           />
-          {/* Glossy specular arch highlight */}
           <path
-            d="M286 113 C304 109, 318 112, 324 123 C328 130, 327 139, 322 146"
+            data-handle="back-bevel"
+            d="M286 118 C328 109, 326 154, 266 169"
             stroke="url(#handleHighlight)"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            fill="none"
-          />
-          {/* Soft underside ambient shadow stroke along lower sweep */}
-          <path
-            d="M270 173 C291 176, 310 170, 321 157"
-            stroke="#5D4432"
-            strokeWidth="2"
-            strokeOpacity="0.3"
+            strokeWidth="2.8"
             strokeLinecap="round"
             fill="none"
           />
@@ -900,6 +884,47 @@ const CeramicCupSvg = forwardRef(function CeramicCupSvg({ isCompact = false }, r
           strokeLinecap="round"
           fill="none"
         />
+
+        {/* Rotating porcelain handle — FRONT half (in front of cup body when sin(θ) < 0) */}
+        <g data-intro="handle-front" opacity="0">
+          {/* Soft directional shadow cast by the handle onto the cup wall */}
+          <path
+            data-handle="front-shadow"
+            d="M200 120 C200 112, 200 154, 200 171"
+            stroke="#4B3424"
+            strokeWidth="19"
+            strokeOpacity="0.2"
+            strokeLinecap="round"
+            fill="none"
+          />
+          {/* Outer glazed ceramic edge shading */}
+          <path
+            data-handle="front-edge"
+            d="M200 118 C200 110, 200 154, 200 170"
+            stroke="#A58A6F"
+            strokeWidth="16"
+            strokeLinecap="round"
+            fill="none"
+          />
+          {/* Main warm cream porcelain ribbon */}
+          <path
+            data-handle="front-fill"
+            d="M200 118 C200 110, 200 154, 200 170"
+            stroke="url(#handleOuterGrad)"
+            strokeWidth="12"
+            strokeLinecap="round"
+            fill="none"
+          />
+          {/* Top-left specular highlight thread catching studio light */}
+          <path
+            data-handle="front-bevel"
+            d="M200 118 C200 110, 200 154, 200 170"
+            stroke="url(#handleHighlight)"
+            strokeWidth="3"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </g>
       </g>
 
       {/* Falling tapered espresso stream (untouched coordinates & behavior) */}

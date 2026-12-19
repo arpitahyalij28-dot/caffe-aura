@@ -58,10 +58,46 @@ function buildWavePath(phase, amp) {
   return `M116 99 C140 ${(99 + w1).toFixed(2)}, 168 ${(99 - w2).toFixed(2)}, 200 ${(99 + w3 * 0.55).toFixed(2)} C232 ${(99 + w2).toFixed(2)}, 260 ${(99 - w1).toFixed(2)}, 284 99 C284 109, 250 116, 200 116 C150 116, 116 109, 116 99 Z`;
 }
 
+const WAVE_SEGMENTS = 40;
+
+function sampleExitWaveY(t, baseY, phase, amp) {
+  const primary = Math.sin(t * Math.PI * 2.2 + phase) * amp;
+  const secondary = Math.sin(t * Math.PI * 4.4 - phase * 0.7 + 1.1) * (amp * 0.28);
+  return baseY + primary + secondary;
+}
+
+/**
+ * Generates a full-width SVG path anchored to the top of the viewport with
+ * an organic multi-harmonic liquid wave along its bottom edge.
+ */
+function buildExitWavePath(baseY, phase, amp) {
+  let d = `M0 -260 L1000 -260`;
+  for (let i = WAVE_SEGMENTS; i >= 0; i -= 1) {
+    const t = i / WAVE_SEGMENTS;
+    const x = (t * 1000).toFixed(1);
+    const y = sampleExitWaveY(t, baseY, phase, amp).toFixed(1);
+    d += ` L${x} ${y}`;
+  }
+  return `${d} Z`;
+}
+
+function buildExitWaveCrest(baseY, phase, amp) {
+  let d = '';
+  for (let i = 0; i <= WAVE_SEGMENTS; i += 1) {
+    const t = i / WAVE_SEGMENTS;
+    const x = (t * 1000).toFixed(1);
+    const y = sampleExitWaveY(t, baseY, phase, amp).toFixed(1);
+    d += i === 0 ? `M${x} ${y}` : ` L${x} ${y}`;
+  }
+  return d;
+}
+
 export default function CoffeeIntro({ onComplete }) {
   const containerRef = useRef(null);
   const svgRef = useRef(null);
+  const exitSvgRef = useRef(null);
   const masterTlRef = useRef(null);
+  const exitTlRef = useRef(null);
   const steamLoopRef = useRef([]);
   const surfaceLoopRef = useRef([]);
   const isExitingRef = useRef(false);
@@ -96,20 +132,79 @@ export default function CoffeeIntro({ onComplete }) {
     surfaceLoopRef.current = [];
 
     const container = containerRef.current;
-    if (!container) {
+    const exitSvg = exitSvgRef.current;
+    if (!container || !exitSvg) {
       onComplete();
       return;
     }
 
-    gsap.to(container, {
-      yPercent: -100,
-      opacity: 0.96,
-      duration: 0.92,
-      ease: 'power4.inOut',
+    const waveMain = exitSvg.querySelector('[data-exit="wave-main"]');
+    const waveVignette = exitSvg.querySelector('[data-exit="wave-vignette"]');
+    const waveMocha = exitSvg.querySelector('[data-exit="wave-mocha"]');
+    const waveCaramel = exitSvg.querySelector('[data-exit="wave-caramel"]');
+    const waveCrest = exitSvg.querySelector('[data-exit="wave-crest"]');
+    const fadeNodes = container.querySelectorAll('[data-intro="exit-fade"]');
+
+    const waveState = {
+      progress: 0,
+      phase: 0,
+    };
+
+    const renderExitWaves = () => {
+      const p = waveState.progress;
+      // Smooth bell-shaped amplitude: flat at start/end, lush rolling wave across mid-sweep
+      const amp = Math.sin(p * Math.PI) * 78;
+      const mainY = 1045 - p * 1210;
+      const mochaY = mainY + Math.sin(p * Math.PI) * 26;
+      const caramelY = mainY + Math.sin(p * Math.PI) * 52;
+
+      const mainD = buildExitWavePath(mainY, waveState.phase, amp);
+      const mochaD = buildExitWavePath(mochaY, waveState.phase + 0.55, amp * 1.12);
+      const caramelD = buildExitWavePath(caramelY, waveState.phase + 1.05, amp * 1.24);
+      const crestD = buildExitWaveCrest(mainY, waveState.phase, amp);
+
+      if (waveMain) waveMain.setAttribute('d', mainD);
+      if (waveVignette) waveVignette.setAttribute('d', mainD);
+      if (waveMocha) waveMocha.setAttribute('d', mochaD);
+      if (waveCaramel) waveCaramel.setAttribute('d', caramelD);
+      if (waveCrest) {
+        waveCrest.setAttribute('d', crestD);
+        waveCrest.setAttribute('stroke-opacity', (Math.sin(p * Math.PI) * 0.62).toFixed(3));
+      }
+    };
+
+    renderExitWaves();
+
+    const exitTl = gsap.timeline({
       onComplete: () => {
         onComplete();
       },
     });
+
+    exitTl
+      .to(
+        fadeNodes,
+        {
+          y: -46,
+          opacity: 0,
+          duration: 0.42,
+          ease: 'power2.in',
+        },
+        0
+      )
+      .to(
+        waveState,
+        {
+          progress: 1,
+          phase: Math.PI * 2.5,
+          duration: 1.18,
+          ease: 'power3.inOut',
+          onUpdate: renderExitWaves,
+        },
+        0.04
+      );
+
+    exitTlRef.current = exitTl;
   }, [onComplete]);
 
   useEffect(() => {
@@ -485,6 +580,10 @@ export default function CoffeeIntro({ onComplete }) {
     }, containerRef);
 
     return () => {
+      if (exitTlRef.current) {
+        exitTlRef.current.kill();
+        exitTlRef.current = null;
+      }
       steamLoopRef.current.forEach((tween) => tween.kill());
       steamLoopRef.current = [];
       surfaceLoopRef.current.forEach((tween) => tween.kill());
@@ -510,10 +609,69 @@ export default function CoffeeIntro({ onComplete }) {
       role="dialog"
       aria-modal="true"
       aria-label={`${BRAND.name} animated introduction`}
-      className="intro-backdrop fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden border-b border-caramel/25 px-6 text-soft-white will-change-transform"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6 text-soft-white"
     >
+      {/* Layered liquid-wave Espresso background curtain (exact match to intro backdrop, waves up on exit) */}
+      <svg
+        ref={exitSvgRef}
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+      >
+        <defs>
+          <radialGradient
+            id="exitCurtainVignette"
+            cx="500"
+            cy="440"
+            r="680"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#5C3C2C" stopOpacity="0.42" />
+            <stop offset="48%" stopColor="#2B1E1A" stopOpacity="0.94" />
+            <stop offset="100%" stopColor="#1B120F" stopOpacity="1" />
+          </radialGradient>
+        </defs>
+        {/* Trailing soft caramel wave peeking beneath the espresso edge */}
+        <path
+          data-exit="wave-caramel"
+          d="M0 -260 L1000 -260 L1000 1045 L0 1045 Z"
+          fill="#B47A45"
+          fillOpacity="0.34"
+        />
+        {/* Mid roasted mocha wave for layered coffee depth */}
+        <path
+          data-exit="wave-mocha"
+          d="M0 -260 L1000 -260 L1000 1045 L0 1045 Z"
+          fill="#3E271E"
+          fillOpacity="0.78"
+        />
+        {/* Primary espresso wave matching intro background */}
+        <path
+          data-exit="wave-main"
+          d="M0 -260 L1000 -260 L1000 1045 L0 1045 Z"
+          fill="#2B1E1A"
+        />
+        <path
+          data-exit="wave-vignette"
+          d="M0 -260 L1000 -260 L1000 1045 L0 1045 Z"
+          fill="url(#exitCurtainVignette)"
+        />
+        {/* Delicate luminous caramel-gold crest tracing the bottom wave edge */}
+        <path
+          data-exit="wave-crest"
+          d="M0 1045 L1000 1045"
+          fill="none"
+          stroke="#D8A772"
+          strokeWidth="1.6"
+          strokeOpacity="0"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
       {/* Skip button visible immediately from frame 0 */}
       <button
+        data-intro="exit-fade"
         type="button"
         onClick={handleDismiss}
         disabled={isExiting}
@@ -525,13 +683,21 @@ export default function CoffeeIntro({ onComplete }) {
 
       {/* Soft ambient porcelain glow behind the cup */}
       <div
-        data-intro="ambient-halo"
+        data-intro="exit-fade"
         aria-hidden="true"
-        className="intro-ambient-halo pointer-events-none absolute left-1/2 top-[43%] h-[min(86vw,540px)] w-[min(86vw,540px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
-      />
+        className="pointer-events-none absolute inset-0 z-[1]"
+      >
+        <div
+          data-intro="ambient-halo"
+          className="intro-ambient-halo pointer-events-none absolute left-1/2 top-[43%] h-[min(86vw,540px)] w-[min(86vw,540px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        />
+      </div>
 
       {/* Centered stage: responsive cup scaled with vw/vh so it fits any screen */}
-      <div className="relative z-10 flex w-full max-w-xl flex-col items-center justify-center pt-10 sm:pt-12">
+      <div
+        data-intro="exit-fade"
+        className="relative z-10 flex w-full max-w-xl flex-col items-center justify-center pt-10 sm:pt-12"
+      >
         <div
           className="relative mx-auto flex items-end justify-center"
           style={{ width: 'min(74vw, 39vh, 390px)' }}
@@ -576,6 +742,7 @@ export default function CoffeeIntro({ onComplete }) {
 
       {/* Subtle corner craft detail */}
       <span
+        data-intro="exit-fade"
         aria-hidden="true"
         className="pointer-events-none fixed bottom-6 left-1/2 hidden -translate-x-1/2 font-sans text-[10px] uppercase tracking-[0.3em] text-beige/30 sm:block"
       >

@@ -63,6 +63,7 @@ export default function CoffeeIntro({ onComplete }) {
   const svgRef = useRef(null);
   const masterTlRef = useRef(null);
   const steamLoopRef = useRef([]);
+  const surfaceLoopRef = useRef([]);
   const isExitingRef = useRef(false);
   const [isExiting, setIsExiting] = useState(false);
   const [isCompact, setIsCompact] = useState(() =>
@@ -91,6 +92,8 @@ export default function CoffeeIntro({ onComplete }) {
     }
     steamLoopRef.current.forEach((tween) => tween.kill());
     steamLoopRef.current = [];
+    surfaceLoopRef.current.forEach((tween) => tween.kill());
+    surfaceLoopRef.current = [];
 
     const container = containerRef.current;
     if (!container) {
@@ -125,6 +128,12 @@ export default function CoffeeIntro({ onComplete }) {
       const cremaGroup = svg.querySelector('[data-intro="crema-group"]');
       const cremaCloud1 = svg.querySelector('[data-intro="crema-cloud-1"]');
       const cremaCloud2 = svg.querySelector('[data-intro="crema-cloud-2"]');
+      const cremaCloud3 = svg.querySelector('[data-intro="crema-cloud-3"]');
+      const foamBubbles = svg.querySelector('[data-intro="foam-bubbles"]');
+      const bubbleGroups = [0, 1, 2].map((g) =>
+        svg.querySelectorAll(`[data-intro="bubble-group-${g}"]`)
+      );
+      const latteArt = svg.querySelector('[data-intro="latte-art"]');
       const rippleGroup = svg.querySelector('[data-intro="ripple-group"]');
       const ripple1 = svg.querySelector('[data-intro="ripple-1"]');
       const ripple2 = svg.querySelector('[data-intro="ripple-2"]');
@@ -168,7 +177,9 @@ export default function CoffeeIntro({ onComplete }) {
       gsap.set(streamClip, { attr: { y: -1400, height: 0 } });
       gsap.set(coffeeLevel, { attr: { transform: 'translate(0, 34)' } });
       gsap.set(cremaGroup, { opacity: 0 });
-      gsap.set([cremaCloud1, cremaCloud2], { scale: 0.55, svgOrigin: '200 99' });
+      gsap.set([cremaCloud1, cremaCloud2, cremaCloud3], { scale: 0.55, svgOrigin: '200 99' });
+      gsap.set(foamBubbles, { opacity: 0 });
+      gsap.set(latteArt, { opacity: 0, scale: 0.84, svgOrigin: '200 100' });
       gsap.set(rippleGroup, { opacity: 0 });
       gsap.set([ripple1, ripple2], {
         scaleX: 0.35,
@@ -227,6 +238,55 @@ export default function CoffeeIntro({ onComplete }) {
               ease: 'sine.in',
             });
           steamLoopRef.current.push(loop);
+        });
+      };
+
+      const startSurfaceLoops = () => {
+        if (isExitingRef.current) return;
+
+        // Gentle slow continuous ripple across the settled coffee surface (seamlessly periodic)
+        const ampEase = gsap.to(animState, {
+          waveAmp: 0.62,
+          duration: 0.9,
+          ease: 'sine.inOut',
+        });
+        surfaceLoopRef.current.push(ampEase);
+
+        const waveLoop = gsap.to(animState, {
+          wavePhase: animState.wavePhase + Math.PI * 2,
+          duration: 5.4,
+          ease: 'none',
+          repeat: -1,
+          onUpdate: () => {
+            if (wavePath) {
+              wavePath.setAttribute('d', buildWavePath(animState.wavePhase, animState.waveAmp));
+            }
+          },
+        });
+        surfaceLoopRef.current.push(waveLoop);
+
+        // Subtle micro-foam bubble drift & gentle pop pulses
+        const bubbleConfigs = [
+          { dx: 1.1, dy: -0.45, dur: 2.8, minOp: 0.55, delay: 0 },
+          { dx: -1.0, dy: 0.4, dur: 3.3, minOp: 0.48, delay: 0.5 },
+          { dx: 0.8, dy: 0.5, dur: 2.6, minOp: 0.52, delay: 1.0 },
+        ];
+
+        bubbleGroups.forEach((nodes, idx) => {
+          if (!nodes || nodes.length === 0) return;
+          const cfg = bubbleConfigs[idx];
+          const bubbleLoop = gsap.timeline({ repeat: -1, yoyo: true, delay: cfg.delay });
+          bubbleLoop.to(nodes, {
+            x: cfg.dx,
+            y: cfg.dy,
+            scale: 1.14,
+            opacity: cfg.minOp,
+            transformOrigin: 'center center',
+            duration: cfg.dur,
+            stagger: { each: 0.14, from: 'random' },
+            ease: 'sine.inOut',
+          });
+          surfaceLoopRef.current.push(bubbleLoop);
         });
       };
 
@@ -318,19 +378,21 @@ export default function CoffeeIntro({ onComplete }) {
           1.28
         )
 
-        // 5. Layered caramel foam / crema blooms & softly swirls as cup fills (1.35s - 2.95s)
+        // 5. Layered caramel foam / crema thickens & softly swirls as cup fills (1.35s - 2.95s)
         .to(cremaGroup, { opacity: 1, duration: 1.25, ease: 'power2.out' }, 1.35)
         .to(
-          [cremaCloud1, cremaCloud2],
+          [cremaCloud1, cremaCloud2, cremaCloud3],
           {
             scale: 1,
-            x: (i) => (i === 0 ? 5 : -6),
+            x: (i) => (i === 0 ? 2 : i === 1 ? -5 : 3),
             duration: 1.55,
-            stagger: 0.16,
+            stagger: 0.14,
             ease: 'power2.out',
           },
           1.4
         )
+        // Micro-foam bubbles emerge as the cup nears full
+        .to(foamBubbles, { opacity: 1, duration: 0.95, ease: 'power2.out' }, 1.95)
 
         // 6. Stream thins & releases cleanly down into the cup (2.68s - 3.06s)
         .to(
@@ -360,6 +422,19 @@ export default function CoffeeIntro({ onComplete }) {
 
         // Gentle settle of the wave surface
         .to(animState, { waveAmp: 0.25, wavePhase: Math.PI * 5.2, duration: 1.0, ease: 'sine.out' }, 3.06)
+
+        // Latte-art heart fades in softly right as the stream stops
+        .to(
+          latteArt,
+          {
+            opacity: 0.92,
+            scale: 1,
+            duration: 0.95,
+            ease: 'power2.out',
+          },
+          3.06
+        )
+        .add(startSurfaceLoops, 4.06)
 
         // 8. Brand name fades in with Playfair Display letter-spacing reveal (3.20s - 4.25s)
         .to(
@@ -412,6 +487,8 @@ export default function CoffeeIntro({ onComplete }) {
     return () => {
       steamLoopRef.current.forEach((tween) => tween.kill());
       steamLoopRef.current = [];
+      surfaceLoopRef.current.forEach((tween) => tween.kill());
+      surfaceLoopRef.current = [];
       ctx.revert();
     };
   }, []);

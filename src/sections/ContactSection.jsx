@@ -3,6 +3,7 @@ import {
   Clock,
   Phone,
   Mail,
+  ExternalLink,
   Instagram,
   Facebook,
   Twitter,
@@ -115,91 +116,40 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Stylized Architectural Map Placeholder */}
+          {/* Real Interactive Map (Google Maps embed, styled subtly to harmonize with palette) */}
           <div
             data-reveal="image"
-            role="img"
-            aria-label="Stylized map placeholder showing fictional Caffè Aura demo location"
-            className="relative min-h-[340px] overflow-hidden border border-beige/80 bg-[#EDE3D5] lg:col-span-7"
+            className="relative flex min-h-[380px] flex-col overflow-hidden border border-beige/80 bg-beige/40 lg:col-span-7"
           >
-            <svg
-              viewBox="0 0 800 500"
-              preserveAspectRatio="xMidYMid slice"
-              aria-hidden="true"
-              className="h-full w-full"
-            >
-              <rect width="800" height="500" fill="#ECE2D3" />
-              {/* City block tones */}
-              <path d="M0 110 L240 165 L200 310 L0 265 Z" fill="#E3D5C2" />
-              <path d="M275 0 L520 0 L485 170 L250 130 Z" fill="#E5D8C7" />
-              <path d="M560 0 L800 0 L800 220 L515 178 Z" fill="#E0D1BC" />
-              <path d="M230 185 L490 225 L455 390 L195 340 Z" fill="#E7DAC8" />
-              <path d="M525 225 L800 265 L800 500 L485 450 Z" fill="#E4D6C3" />
-              <path d="M0 310 L185 355 L150 500 L0 500 Z" fill="#DFD0BB" />
-              <path d="M205 370 L450 420 L430 500 L180 500 Z" fill="#E6D9C7" />
+            <iframe
+              title={`${BRAND.name} demo location map — Kala Ghoda, Mumbai`}
+              src={BRAND.contact.mapEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="h-full min-h-[360px] w-full flex-1 border-0 transition-[filter] duration-500 [filter:sepia(0.18)_saturate(0.86)_contrast(0.98)] hover:[filter:none] motion-reduce:transition-none"
+            />
 
-              {/* Subtle street grid lines */}
-              <g stroke="#FFFDF9" strokeWidth="10" strokeLinecap="round" opacity="0.88">
-                <line x1="-20" y1="100" x2="820" y2="260" />
-                <line x1="-20" y1="295" x2="820" y2="475" />
-                <line x1="255" y1="-20" x2="155" y2="520" />
-                <line x1="535" y1="-20" x2="455" y2="520" />
-              </g>
-
-              {/* Fine secondary lanes */}
-              <g stroke="#FFFDF9" strokeWidth="4" opacity="0.6">
-                <line x1="85" y1="-20" x2="20" y2="320" />
-                <line x1="680" y1="-20" x2="625" y2="490" />
-                <line x1="-20" y1="195" x2="820" y2="365" />
-              </g>
-
-              {/* Park / Plaza subtle dot */}
-              <ellipse cx="360" cy="280" rx="58" ry="34" fill="#D8C3A5" opacity="0.55" />
-
-              {/* Minimal road labels */}
-              <text
-                x="300"
-                y="165"
-                fill="#7B624C"
-                fontSize="12"
-                fontFamily="DM Sans, sans-serif"
-                letterSpacing="3"
-                transform="rotate(11 300 165)"
+            {/* Bottom Location Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-beige/90 bg-soft-white px-4 py-3 sm:px-5">
+              <div>
+                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso">
+                  Demo Location · Kala Ghoda, Mumbai
+                </p>
+                <p className="font-sans text-xs text-espresso/60">
+                  {BRAND.contact.coordinatesLabel}
+                </p>
+              </div>
+              <a
+                href={BRAND.contact.mapDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Caffè Aura demo location in Google Maps"
+                className="inline-flex items-center gap-1.5 border border-espresso/25 px-3.5 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:border-caramel hover:bg-caramel hover:text-espresso"
               >
-                ATELIER LANE
-              </text>
-              <text
-                x="555"
-                y="340"
-                fill="#7B624C"
-                fontSize="11"
-                fontFamily="DM Sans, sans-serif"
-                letterSpacing="2.5"
-                transform="rotate(-9 555 340)"
-              >
-                GALLERY QUARTER
-              </text>
-            </svg>
-
-            {/* Centered Brand Pin */}
-            <div className="pointer-events-none absolute left-[45%] top-[55%] flex -translate-x-1/2 -translate-y-full flex-col items-center">
-              <span className="mb-2 whitespace-nowrap border border-caramel/45 bg-soft-white px-3.5 py-1.5 font-display text-sm font-medium text-espresso shadow-md">
-                {BRAND.name}
-              </span>
-              <span className="relative flex h-11 w-11 items-center justify-center rounded-full border-2 border-soft-white bg-espresso text-caramel shadow-lg">
-                <MapPin className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="mt-1 h-1.5 w-6 rounded-full bg-espresso/25 blur-[2px]" />
-            </div>
-
-            {/* Bottom Map Placeholder Badge */}
-            <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 border border-beige/90 bg-soft-white/95 px-4 py-2.5 backdrop-blur-sm">
-              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-espresso">
-                Map Placeholder — Demo Location
-              </span>
-              <span className="font-sans text-xs text-espresso/60">
-                {BRAND.contact.coordinatesLabel}
-              </span>
+                Open in Maps
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

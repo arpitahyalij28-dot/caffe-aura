@@ -18,6 +18,10 @@ export const BRAND = {
       { days: 'Sat – Sun', time: '08:00 AM – 11:00 PM' },
     ],
     coordinatesLabel: '18.9281° N, 72.8321° E (Demo Pin)',
+    mapEmbedUrl:
+      'https://maps.google.com/maps?q=18.9281,72.8321&z=16&ie=UTF8&iwloc=&output=embed',
+    mapDirectionsUrl:
+      'https://www.google.com/maps/search/?api=1&query=18.9281,72.8321',
   },
   socials: [
     { id: 'instagram', label: 'Instagram (demo link)', href: '#contact' },

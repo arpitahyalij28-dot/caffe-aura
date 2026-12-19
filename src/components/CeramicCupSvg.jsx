@@ -51,55 +51,94 @@ const CeramicCupSvg = forwardRef(function CeramicCupSvg({ isCompact = false }, r
 
         {/* Saucer & table ambient shadows */}
         <radialGradient id="tableShadowAmbient" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#0E0704" stopOpacity="0.78" />
-          <stop offset="48%" stopColor="#170C08" stopOpacity="0.42" />
-          <stop offset="82%" stopColor="#1D110C" stopOpacity="0.12" />
+          <stop offset="0%" stopColor="#0C0604" stopOpacity="0.82" />
+          <stop offset="46%" stopColor="#160B07" stopOpacity="0.46" />
+          <stop offset="78%" stopColor="#1D110C" stopOpacity="0.16" />
           <stop offset="100%" stopColor="#170C08" stopOpacity="0" />
         </radialGradient>
 
         <radialGradient id="tableShadowContact" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#090403" stopOpacity="0.86" />
-          <stop offset="62%" stopColor="#120906" stopOpacity="0.34" />
+          <stop offset="0%" stopColor="#080402" stopOpacity="0.9" />
+          <stop offset="60%" stopColor="#120906" stopOpacity="0.42" />
+          <stop offset="88%" stopColor="#180C08" stopOpacity="0.12" />
           <stop offset="100%" stopColor="#120906" stopOpacity="0" />
         </radialGradient>
 
-        <radialGradient id="cupFootShadow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#2B1B13" stopOpacity="0.72" />
-          <stop offset="56%" stopColor="#5C4130" stopOpacity="0.34" />
+        <radialGradient id="cupFootShadow" cx="46%" cy="48%" r="54%">
+          <stop offset="0%" stopColor="#26170F" stopOpacity="0.8" />
+          <stop offset="52%" stopColor="#583E2D" stopOpacity="0.38" />
           <stop offset="100%" stopColor="#5C4130" stopOpacity="0" />
         </radialGradient>
 
-        {/* Saucer ceramic gradients (with raised inner ring shading) */}
-        <linearGradient id="saucerTopGrad" x1="62" y1="184" x2="338" y2="218" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#EFE5D8" />
-          <stop offset="18%" stopColor="#FFFDF9" />
-          <stop offset="42%" stopColor="#F5EEE4" />
-          <stop offset="72%" stopColor="#DECBB3" />
-          <stop offset="92%" stopColor="#C1A88D" />
-          <stop offset="100%" stopColor="#D7C3AA" />
+        {/* Directional soft shadow cast by cup belly onto right-front saucer wing (10 o'clock light) */}
+        <radialGradient id="cupCastShadowOnSaucer" cx="42%" cy="46%" r="56%">
+          <stop offset="0%" stopColor="#3B261A" stopOpacity="0.38" />
+          <stop offset="55%" stopColor="#6D4F3B" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#6D4F3B" stopOpacity="0" />
+        </radialGradient>
+
+        {/* Saucer ceramic gradients (sculpted concave flange, thick rim, raised inner ring) */}
+        <linearGradient id="saucerTopGrad" x1="54" y1="184" x2="346" y2="220" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ECE0D1" />
+          <stop offset="14%" stopColor="#FFFDF9" />
+          <stop offset="30%" stopColor="#F9F4EC" />
+          <stop offset="50%" stopColor="#EFE4D6" />
+          <stop offset="72%" stopColor="#D7C1A7" />
+          <stop offset="88%" stopColor="#B89E82" />
+          <stop offset="100%" stopColor="#D8C3AA" />
         </linearGradient>
 
-        <linearGradient id="saucerUndersideGrad" x1="62" y1="204" x2="338" y2="230" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#B89F84" />
-          <stop offset="16%" stopColor="#E1D0BC" />
-          <stop offset="42%" stopColor="#C9B297" />
-          <stop offset="76%" stopColor="#866D56" />
-          <stop offset="94%" stopColor="#725A45" />
-          <stop offset="100%" stopColor="#9C8168" />
+        {/* Concave wing bevel gradient creating dish depth from outer rim down to inner collar */}
+        <radialGradient id="saucerDishDepth" cx="48%" cy="44%" r="52%">
+          <stop offset="0%" stopColor="#9C8067" stopOpacity="0.22" />
+          <stop offset="58%" stopColor="#CBB398" stopOpacity="0.1" />
+          <stop offset="86%" stopColor="#FFFDF9" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#D5BE9F" stopOpacity="0.06" />
+        </radialGradient>
+
+        <linearGradient id="saucerUndersideGrad" x1="54" y1="204" x2="346" y2="233" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#AD9378" />
+          <stop offset="15%" stopColor="#E4D4C0" />
+          <stop offset="38%" stopColor="#CDB69B" />
+          <stop offset="68%" stopColor="#8E745C" />
+          <stop offset="88%" stopColor="#69503C" />
+          <stop offset="100%" stopColor="#987C63" />
         </linearGradient>
 
-        <linearGradient id="saucerInnerRingGrad" x1="126" y1="194" x2="274" y2="207" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#DFCEB8" />
-          <stop offset="24%" stopColor="#FFFDF9" />
-          <stop offset="54%" stopColor="#EFE4D6" />
-          <stop offset="84%" stopColor="#C4AA8F" />
-          <stop offset="100%" stopColor="#D8C3A5" />
+        <linearGradient id="saucerFootRingGrad" x1="122" y1="227" x2="278" y2="227" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#8C7159" />
+          <stop offset="28%" stopColor="#B99F84" />
+          <stop offset="68%" stopColor="#7C624C" />
+          <stop offset="100%" stopColor="#5D4634" />
+        </linearGradient>
+
+        <linearGradient id="saucerInnerRingGrad" x1="120" y1="194" x2="280" y2="208" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#D9C5AC" />
+          <stop offset="22%" stopColor="#FFFDF9" />
+          <stop offset="52%" stopColor="#F0E5D7" />
+          <stop offset="82%" stopColor="#BD9F82" />
+          <stop offset="100%" stopColor="#D4BDA3" />
+        </linearGradient>
+
+        <linearGradient id="saucerGoldRimGrad" x1="60" y1="200" x2="340" y2="200" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#8D5A2D" stopOpacity="0.45" />
+          <stop offset="18%" stopColor="#EBC08A" stopOpacity="0.92" />
+          <stop offset="34%" stopColor="#F7DCBA" stopOpacity="0.86" />
+          <stop offset="56%" stopColor="#B47A45" stopOpacity="0.85" />
+          <stop offset="82%" stopColor="#7C4B22" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#B47A45" stopOpacity="0.42" />
+        </linearGradient>
+
+        <linearGradient id="saucerSheenLeft" x1="76" y1="198" x2="152" y2="215" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFDF9" stopOpacity="0.58" />
+          <stop offset="55%" stopColor="#FFFDF9" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#FFFDF9" stopOpacity="0" />
         </linearGradient>
 
         <radialGradient id="saucerWellGrad" cx="46%" cy="44%" r="56%">
-          <stop offset="0%" stopColor="#8E7259" stopOpacity="0.56" />
-          <stop offset="58%" stopColor="#C7B096" stopOpacity="0.34" />
-          <stop offset="88%" stopColor="#E7D8C5" stopOpacity="0.12" />
+          <stop offset="0%" stopColor="#82654C" stopOpacity="0.62" />
+          <stop offset="56%" stopColor="#C2A98E" stopOpacity="0.38" />
+          <stop offset="88%" stopColor="#E7D8C5" stopOpacity="0.14" />
           <stop offset="100%" stopColor="#F5EFE6" stopOpacity="0" />
         </radialGradient>
 
@@ -218,24 +257,38 @@ const CeramicCupSvg = forwardRef(function CeramicCupSvg({ isCompact = false }, r
           <stop offset="100%" stopColor="#190C07" />
         </linearGradient>
 
-        <radialGradient id="cremaRingGrad" cx="49%" cy="48%" r="53%">
-          <stop offset="0%" stopColor="#8C542A" stopOpacity="0.18" />
-          <stop offset="52%" stopColor="#9A6033" stopOpacity="0.64" />
-          <stop offset="76%" stopColor="#B47A45" stopOpacity="0.92" />
-          <stop offset="91%" stopColor="#8F5528" stopOpacity="0.96" />
-          <stop offset="100%" stopColor="#65371A" stopOpacity="0.94" />
+        <radialGradient id="cremaRingGrad" cx="49%" cy="47%" r="53%">
+          <stop offset="0%" stopColor="#9E6234" stopOpacity="0.38" />
+          <stop offset="48%" stopColor="#B47A45" stopOpacity="0.78" />
+          <stop offset="74%" stopColor="#9B5E2F" stopOpacity="0.96" />
+          <stop offset="90%" stopColor="#7A451F" stopOpacity="0.99" />
+          <stop offset="100%" stopColor="#562E14" stopOpacity="0.98" />
         </radialGradient>
 
-        <radialGradient id="foamCenterGrad" cx="47%" cy="44%" r="54%">
-          <stop offset="0%" stopColor="#E6D2B8" stopOpacity="0.92" />
-          <stop offset="42%" stopColor="#D8C3A5" stopOpacity="0.88" />
-          <stop offset="76%" stopColor="#C19160" stopOpacity="0.56" />
-          <stop offset="100%" stopColor="#9A6134" stopOpacity="0" />
+        <radialGradient id="foamCenterGrad" cx="47%" cy="41%" r="55%">
+          <stop offset="0%" stopColor="#F7ECDC" stopOpacity="0.99" />
+          <stop offset="34%" stopColor="#E8D4BA" stopOpacity="0.98" />
+          <stop offset="68%" stopColor="#D8C3A5" stopOpacity="0.92" />
+          <stop offset="88%" stopColor="#BA8551" stopOpacity="0.68" />
+          <stop offset="100%" stopColor="#93592C" stopOpacity="0" />
         </radialGradient>
 
-        <radialGradient id="cremaHighlightGrad" cx="38%" cy="34%" r="58%">
-          <stop offset="0%" stopColor="#FFFDF9" stopOpacity="0.72" />
-          <stop offset="48%" stopColor="#F0E1CC" stopOpacity="0.34" />
+        <radialGradient id="foamPuffGrad" cx="44%" cy="38%" r="58%">
+          <stop offset="0%" stopColor="#FBF4EA" stopOpacity="0.88" />
+          <stop offset="50%" stopColor="#DFCAAE" stopOpacity="0.72" />
+          <stop offset="84%" stopColor="#C28D59" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#9E6536" stopOpacity="0" />
+        </radialGradient>
+
+        <linearGradient id="foamLoftShade" x1="200" y1="101" x2="200" y2="115" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#A9703C" stopOpacity="0" />
+          <stop offset="58%" stopColor="#895026" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#5E3317" stopOpacity="0.58" />
+        </linearGradient>
+
+        <radialGradient id="cremaHighlightGrad" cx="38%" cy="32%" r="58%">
+          <stop offset="0%" stopColor="#FFFDF9" stopOpacity="0.9" />
+          <stop offset="46%" stopColor="#F5E8D5" stopOpacity="0.48" />
           <stop offset="100%" stopColor="#D8C3A5" stopOpacity="0" />
         </radialGradient>
 
@@ -337,69 +390,131 @@ const CeramicCupSvg = forwardRef(function CeramicCupSvg({ isCompact = false }, r
         <ellipse cx="200" cy="148" rx="166" ry="104" fill="url(#cupBackGlow)" />
 
         {/* Layered soft ambient & contact shadows under the saucer */}
-        <ellipse cx="200" cy="229" rx="158" ry="24.5" fill="url(#tableShadowAmbient)" />
-        <ellipse cx="200" cy="221" rx="108" ry="14" fill="url(#tableShadowContact)" />
+        <ellipse cx="204" cy="233" rx="166" ry="26" fill="url(#tableShadowAmbient)" />
+        <ellipse cx="202" cy="227" rx="112" ry="13.5" fill="url(#tableShadowContact)" />
 
-        {/* Saucer with raised inner ring */}
+        {/* Exquisite salon porcelain saucer with concave wing, turned foot, double gold rim & raised inner ring */}
         <g data-intro="saucer">
-          {/* Glazed underside skirt for ceramic rim depth */}
+          {/* Subtle turned base foot ring lifting the saucer gracefully above the table */}
           <path
-            d="M62 201 C66 219, 126 230, 200 230 C274 230, 334 219, 338 201 L334 198 C296 214, 104 214, 66 198 Z"
+            d="M124 225 C128 232.5, 160 236, 200 236 C240 236, 272 232.5, 276 225 L270 221 L130 221 Z"
+            fill="url(#saucerFootRingGrad)"
+          />
+          {/* Glazed underside bowl curving up to the wide porcelain flange */}
+          <path
+            d="M54 201 C58 218, 108 230.5, 200 230.5 C292 230.5, 342 218, 346 201 L341 198 C302 215, 98 215, 59 198 Z"
             fill="url(#saucerUndersideGrad)"
           />
-          {/* Saucer top plate */}
-          <ellipse cx="200" cy="201" rx="138" ry="22" fill="url(#saucerTopGrad)" />
-
-          {/* Subtle caramel-gold rim line along outer saucer lip */}
+          {/* Soft warm table bounce light along underside front-left lip */}
           <path
-            d="M69 203 C94 217, 144 223, 200 223 C256 223, 306 217, 331 203"
-            stroke="url(#caramelTrimGrad)"
-            strokeWidth="0.95"
-            fill="none"
-          />
-          {/* Specular porcelain catchlight on front-left saucer lip */}
-          <path
-            d="M84 208 C111 217, 145 220, 180 220.5"
-            stroke="#FFFDF9"
-            strokeWidth="1.5"
-            strokeOpacity="0.72"
+            d="M78 216 C112 225, 152 228.5, 198 228.8"
+            stroke="#EAD8C3"
+            strokeWidth="1.2"
+            strokeOpacity="0.42"
             strokeLinecap="round"
             fill="none"
           />
 
-          {/* Outer shadow cast by the raised inner ring */}
-          <ellipse
-            cx="200"
-            cy="201.4"
-            rx="76"
-            ry="13.4"
-            stroke="#7F644D"
-            strokeWidth="1.6"
-            strokeOpacity="0.22"
+          {/* Wide elliptical saucer top plate */}
+          <ellipse cx="200" cy="200.5" rx="146" ry="23.5" fill="url(#saucerTopGrad)" />
+          {/* Concave inner dish depth shading */}
+          <ellipse cx="200" cy="200.5" rx="141" ry="22.1" fill="url(#saucerDishDepth)" />
+
+          {/* Glossy wet-porcelain sheen sweeping along the left concave slope */}
+          <path
+            d="M74 200 C84 210, 114 217.5, 156 220 C128 214, 103 207, 92 197.5 Z"
+            fill="url(#saucerSheenLeft)"
+          />
+
+          {/* Outer rounded glazed rim specular lip */}
+          <path
+            d="M66 205.5 C98 219.5, 146 224.2, 200 224.2 C254 224.2, 302 219.5, 334 205.5"
+            stroke="#CBB398"
+            strokeWidth="1"
+            strokeOpacity="0.52"
             fill="none"
           />
-          {/* Raised inner saucer ring ridge */}
+          {/* Crisp front-left porcelain rim catchlight */}
+          <path
+            d="M76 208.5 C106 218.5, 142 222, 184 222.5"
+            stroke="#FFFDF9"
+            strokeWidth="1.7"
+            strokeOpacity="0.82"
+            strokeLinecap="round"
+            fill="none"
+          />
+          {/* Delicate caramel-gold primary border tracing the saucer flange */}
           <ellipse
             cx="200"
-            cy="199.8"
-            rx="73"
-            ry="12.6"
+            cy="200.5"
+            rx="137"
+            ry="20.6"
+            stroke="url(#saucerGoldRimGrad)"
+            strokeWidth="1.15"
+            fill="none"
+          />
+          {/* Fine whisper-thin secondary inner salon pinstripe */}
+          <ellipse
+            cx="200"
+            cy="200.5"
+            rx="131.5"
+            ry="19.3"
+            stroke="url(#saucerGoldRimGrad)"
+            strokeWidth="0.5"
+            strokeOpacity="0.55"
+            fill="none"
+          />
+
+          {/* Soft directional shadow cast by the cup onto the right-front saucer wing */}
+          <ellipse
+            cx="228"
+            cy="203.5"
+            rx="78"
+            ry="13"
+            fill="url(#cupCastShadowOnSaucer)"
+          />
+
+          {/* Outer bevel shadow cast around the raised inner collar ring */}
+          <ellipse
+            cx="200"
+            cy="201.6"
+            rx="80"
+            ry="13.9"
+            stroke="#745842"
+            strokeWidth="1.9"
+            strokeOpacity="0.26"
+            fill="none"
+          />
+          {/* Sculpted raised inner saucer collar ring */}
+          <ellipse
+            cx="200"
+            cy="199.6"
+            rx="76.5"
+            ry="13.1"
             fill="url(#saucerInnerRingGrad)"
           />
-          {/* Crisp top highlight along the raised ring crest */}
+          {/* Whisper caramel-gold accent kissing the outer shoulder of the inner ring */}
           <path
-            d="M132 201.5 C150 209.5, 174 212.2, 200 212.2 C222 212.2, 242 210, 258 204.5"
+            d="M127 202.2 C146 211, 172 213.4, 200 213.4 C228 213.4, 254 211, 273 202.2"
+            stroke="url(#saucerGoldRimGrad)"
+            strokeWidth="0.65"
+            strokeOpacity="0.58"
+            fill="none"
+          />
+          {/* Crisp top crest highlight along the raised ring */}
+          <path
+            d="M129 201 C148 209.6, 173 212.3, 200 212.3 C224 212.3, 246 210, 263 204.2"
             stroke="#FFFDF9"
-            strokeWidth="1.25"
-            strokeOpacity="0.68"
+            strokeWidth="1.4"
+            strokeOpacity="0.78"
             strokeLinecap="round"
             fill="none"
           />
 
           {/* Concave recessed inner saucer well */}
-          <ellipse cx="200" cy="200" rx="60" ry="10.2" fill="url(#saucerWellGrad)" />
+          <ellipse cx="200" cy="199.8" rx="62" ry="10.5" fill="url(#saucerWellGrad)" />
           {/* Tight ambient contact shadow directly beneath cup foot ring */}
-          <ellipse cx="200" cy="199" rx="48" ry="7.8" fill="url(#cupFootShadow)" />
+          <ellipse cx="200" cy="199" rx="49" ry="8" fill="url(#cupFootShadow)" />
         </g>
 
         {/* Refined curved porcelain handle (flared root, thumb crest, flat-strap inner bevel) */}
@@ -545,68 +660,115 @@ const CeramicCupSvg = forwardRef(function CeramicCupSvg({ isCompact = false }, r
               opacity="0.68"
             />
 
-            {/* Layered caramel-brown crema + creamy beige (#D8C3A5) foam + bubbles + latte art */}
+            {/* Thick velvety layered caramel crema + pillowy beige (#D8C3A5) foam + bubbles + latte art */}
             <g data-intro="crema-group" opacity="0">
-              {/* Rich caramel-brown crema ring clinging tightly to the inner wall */}
+              {/* Dense caramel-brown crema collar clinging thickly to the porcelain wall */}
               <ellipse
                 cx="200"
-                cy="99.6"
-                rx="83.6"
-                ry="14.3"
+                cy="99.3"
+                rx="84"
+                ry="14.7"
                 fill="url(#cremaRingGrad)"
               />
 
-              {/* Single lightweight blurred foam cushion & creamy highlights */}
+              {/* Dark micro-meniscus contact seam showing rich foam depth against inner rim */}
+              <ellipse
+                cx="200"
+                cy="99.4"
+                rx="83.6"
+                ry="14.5"
+                stroke="#4B2611"
+                strokeWidth="1.15"
+                strokeOpacity="0.44"
+                fill="none"
+              />
+
+              {/* Single lightweight blurred thick foam cushion & billowing creamy lobes */}
               <g filter="url(#cremaSoftFilter)">
-                {/* Main thickening creamy beige (#D8C3A5) center pillow */}
+                {/* Full, thick creamy beige (#D8C3A5 -> #F7ECDC) domed foam pillow */}
                 <ellipse
                   data-intro="crema-cloud-1"
-                  cx="199"
-                  cy="99.5"
-                  rx="68"
-                  ry="11.2"
+                  cx="199.5"
+                  cy="99.1"
+                  rx="76.5"
+                  ry="12.9"
                   fill="url(#foamCenterGrad)"
-                  opacity="0.96"
+                  opacity="1"
                 />
-                {/* Warm caramel crema undertone swirl */}
+                {/* Plush outer velvety foam lobes giving sculptural heaped thickness */}
+                <ellipse
+                  cx="166"
+                  cy="98.8"
+                  rx="33"
+                  ry="9.2"
+                  fill="url(#foamPuffGrad)"
+                  opacity="0.88"
+                />
+                <ellipse
+                  cx="233"
+                  cy="99.2"
+                  rx="31"
+                  ry="8.8"
+                  fill="url(#foamPuffGrad)"
+                  opacity="0.82"
+                />
+                {/* Warm caramel crema undertone swirl adding rich depth */}
                 <ellipse
                   data-intro="crema-cloud-2"
-                  cx="213"
-                  cy="101.4"
-                  rx="50"
-                  ry="8.4"
+                  cx="210"
+                  cy="101.6"
+                  rx="58"
+                  ry="9.2"
                   fill="#B47A45"
-                  opacity="0.34"
+                  opacity="0.38"
                 />
-                {/* Subtle luminous top-left foam highlight */}
+                {/* Luminous top-left dome sheen showing plump rounded foam loft */}
                 <ellipse
                   data-intro="crema-cloud-3"
                   cx="182"
-                  cy="96.6"
-                  rx="36"
-                  ry="5.8"
+                  cy="95.4"
+                  rx="42"
+                  ry="6.4"
                   fill="url(#cremaHighlightGrad)"
-                  opacity="0.82"
+                  opacity="0.92"
+                />
+                {/* Soft secondary creamy highlight rim toward front-left crest */}
+                <ellipse
+                  cx="216"
+                  cy="95.1"
+                  rx="24"
+                  ry="3.6"
+                  fill="#FFFDF9"
+                  opacity="0.28"
                 />
               </g>
 
-              {/* Soft tiger-stripe espresso edge echo for realistic depth */}
+              {/* Soft shaded underside crescent giving physical height to the thick foam mound */}
               <ellipse
                 cx="200"
-                cy="99.7"
-                rx="66"
-                ry="10.8"
-                stroke="#5F351B"
-                strokeWidth="1.5"
-                strokeOpacity="0.24"
+                cy="100.2"
+                rx="78"
+                ry="13.2"
+                fill="url(#foamLoftShade)"
+              />
+
+              {/* Subtle tiger-stripe crema contour ring nestled on the pillow edge */}
+              <ellipse
+                cx="200"
+                cy="99.6"
+                rx="71"
+                ry="11.6"
+                stroke="#6C3B1C"
+                strokeWidth="1.35"
+                strokeOpacity="0.26"
                 fill="none"
               />
-              {/* Thin glistening porcelain-edge crema meniscus reflection */}
+              {/* Soft glossy crest reflection hugging the raised back-left foam rim */}
               <path
-                d="M128 96.4 C146 89.8, 174 87.2, 204 87.3 C224 87.4, 242 89, 256 92"
+                d="M126 95.8 C144 88.8, 174 86.2, 206 86.3 C228 86.4, 246 88.2, 262 91.6"
                 stroke="#FFFDF9"
-                strokeWidth="0.95"
-                strokeOpacity="0.32"
+                strokeWidth="1.35"
+                strokeOpacity="0.46"
                 strokeLinecap="round"
                 fill="none"
               />

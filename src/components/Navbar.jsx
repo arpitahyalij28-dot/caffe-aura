@@ -80,7 +80,7 @@ export default function Navbar() {
           </ul>
 
           <a
-            href="#contact"
+            href="#reservation"
             aria-label="Reserve a table at Caffè Aura"
             className="inline-flex items-center justify-center border border-espresso bg-espresso px-5 py-2.5 font-sans text-[12px] font-medium uppercase tracking-[0.16em] text-soft-white transition-colors duration-300 hover:border-caramel hover:bg-caramel hover:text-espresso"
           >
@@ -123,7 +123,7 @@ export default function Navbar() {
           </ul>
 
           <a
-            href="#contact"
+            href="#reservation"
             onClick={closeMenu}
             aria-label="Reserve a table at Caffè Aura"
             className="mt-6 flex w-full items-center justify-center border border-espresso bg-espresso px-5 py-3 font-sans text-xs font-medium uppercase tracking-[0.18em] text-soft-white transition-colors duration-300 hover:border-caramel hover:bg-caramel hover:text-espresso"

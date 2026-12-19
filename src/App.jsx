@@ -1,19 +1,22 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import CoffeeIntro from './components/CoffeeIntro';
-import HeroPlaceholder from './sections/HeroPlaceholder';
+import HeroSection from './sections/HeroSection';
+import StorySection from './sections/StorySection';
+import MenuSection from './sections/MenuSection';
+import SignatureSection from './sections/SignatureSection';
+import GallerySection from './sections/GallerySection';
+import ReviewsSection from './sections/ReviewsSection';
+import ReservationSection from './sections/ReservationSection';
+import ContactSection from './sections/ContactSection';
+import Footer from './sections/Footer';
 import { useIntroSession } from './hooks/useIntroSession';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useScrollLock } from './hooks/useScrollLock';
-
-const PLACEHOLDER_SECTIONS = [
-  { id: 'story', label: 'Our Story section placeholder' },
-  { id: 'menu', label: 'Menu section placeholder' },
-  { id: 'gallery', label: 'Gallery section placeholder' },
-  { id: 'contact', label: 'Contact section placeholder' },
-];
+import { useScrollAnimations } from './hooks/useScrollAnimations';
 
 export default function App() {
+  const mainWrapperRef = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { shouldShowIntro, markIntroComplete } = useIntroSession();
 
@@ -26,26 +29,30 @@ export default function App() {
   const showIntro = shouldShowIntro && !prefersReducedMotion;
 
   useScrollLock(showIntro);
+  useScrollAnimations(mainWrapperRef, {
+    enabled: !showIntro,
+    prefersReduced: prefersReducedMotion,
+  });
 
   return (
     <div className="min-h-screen bg-warm-cream text-espresso">
       {showIntro && <CoffeeIntro onComplete={markIntroComplete} />}
 
-      <div aria-hidden={showIntro ? 'true' : undefined}>
+      <div ref={mainWrapperRef} aria-hidden={showIntro ? 'true' : undefined}>
         <Navbar />
 
         <main>
-          <HeroPlaceholder />
-
-          {PLACEHOLDER_SECTIONS.map((section) => (
-            <section
-              key={section.id}
-              id={section.id}
-              aria-label={section.label}
-              className="scroll-mt-20 border-t border-beige/30"
-            />
-          ))}
+          <HeroSection />
+          <StorySection />
+          <MenuSection />
+          <SignatureSection />
+          <GallerySection />
+          <ReviewsSection />
+          <ReservationSection />
+          <ContactSection />
         </main>
+
+        <Footer />
       </div>
     </div>
   );

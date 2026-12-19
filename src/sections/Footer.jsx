@@ -102,7 +102,10 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-beige/15 pt-7 font-sans text-xs text-beige/60 sm:flex-row sm:items-center">
           <p>© {currentYear} {BRAND.name}. All rights reserved.</p>
-          <p>{BRAND.demoNotice}</p>
+          <div className="sm:text-right">
+            <p>{BRAND.demoNotice}</p>
+            <p className="mt-1 text-beige/80">{BRAND.conceptCredit}</p>
+          </div>
         </div>
       </div>
     </footer>

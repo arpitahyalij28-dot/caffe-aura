@@ -7,7 +7,8 @@ export const BRAND = {
   introSessionKey: 'caffe-aura-intro-seen',
   description:
     'An international specialty coffee house celebrating small-batch roasting, refined pastry, and unhurried moments.',
-  demoNotice: 'Portfolio demo — fictional location, sample reviews, and non-binding reservation form.',
+  demoNotice: 'Portfolio concept · Illustrative listings',
+  conceptCredit: 'Concept by Forgenaut',
   contact: {
     addressLine1: '14 Atelier Lane, Kala Ghoda (Demo Address)',
     addressLine2: 'Mumbai 400001, India — Fictional Listing',
